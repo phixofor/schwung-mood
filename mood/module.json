@@ -1,0 +1,27 @@
+{
+  "id": "mood",
+  "name": "Mood",
+  "abbrev": "MD",
+  "version": "0.1.0",
+  "description": "Turns a finished song from sad to happy, or back, while it plays. One knob.",
+  "author": "phixofor",
+  "license": "MIT",
+  "component_type": "audio_fx",
+  "api_version": 2,
+  "min_host_version": "1.11.0",
+  "dsp": "mood.so",
+  "capabilities": {
+    "chainable": true,
+    "component_type": "audio_fx",
+    "chain_params": [
+      { "key": "mood", "name": "Mood", "type": "enum", "options": ["Dark", "Sad", "Blue", "Off", "Warm", "Happy", "Dream"], "default": "Off" },
+      { "key": "key", "name": "Key", "type": "enum", "options": ["Auto", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"], "default": "Auto" },
+      { "key": "heard", "name": "Heard", "type": "enum", "access": "read", "options": ["-", "C maj", "C# maj", "D maj", "D# maj", "E maj", "F maj", "F# maj", "G maj", "G# maj", "A maj", "A# maj", "B maj", "C min", "C# min", "D min", "D# min", "E min", "F min", "F# min", "G min", "G# min", "A min", "A# min", "B min"] }
+    ],
+    "ui_hierarchy": {
+      "levels": {
+        "root": { "name": "Mood", "knobs": ["mood", "key", "heard"], "params": ["mood", "key", "heard"] }
+      }
+    }
+  }
+}

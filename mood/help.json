@@ -1,0 +1,76 @@
+{
+ "title": "Mood",
+ "children": [
+  {
+   "title": "Overview",
+   "lines": [
+    "Play a finished song",
+    "through this slot.",
+    "Turn Mood right, and",
+    "it gets happy. Turn",
+    "left, and it gets",
+    "sad.",
+    "",
+    "The song can come",
+    "from AirPlay, Radio",
+    "Garden, Line In or",
+    "any other source in",
+    "the slot."
+   ]
+  },
+  {
+   "title": "Knobs",
+   "lines": [
+    "Mood, from dark to",
+    "bright:",
+    " Dark  phrygian",
+    " Sad   minor",
+    " Blue  dorian",
+    " Off   untouched",
+    " Warm  mixolydian",
+    " Happy major",
+    " Dream lydian",
+    "",
+    "Key: the home note.",
+    "Auto finds it.",
+    "",
+    "Heard: the key Mood",
+    "hears right now."
+   ]
+  },
+  {
+   "title": "Sounds wrong?",
+   "lines": [
+    "Then Mood has the",
+    "wrong home note. Set",
+    "Key by hand: turn it",
+    "until the song sounds",
+    "right.",
+    "",
+    "Auto needs 10 to 30",
+    "seconds of a song. It",
+    "goes on listening",
+    "while Mood is Off."
+   ]
+  },
+  {
+   "title": "Good to know",
+   "lines": [
+    "The sound comes out",
+    "a quarter of a second",
+    "late. Fine for songs,",
+    "too slow to play",
+    "through.",
+    "",
+    "Songs in a major key",
+    "hardly change on",
+    "Happy, and songs in",
+    "a minor key hardly",
+    "change on Sad.",
+    "",
+    "To keep it: sample it",
+    "with Shift+Sample."
+   ]
+  }
+ ]
+}
