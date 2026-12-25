@@ -2,7 +2,7 @@
   "id": "mood",
   "name": "Mood",
   "abbrev": "MD",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Turns a finished song from sad to happy, or back, while it plays. One knob.",
   "author": "phixofor",
   "license": "MIT",
@@ -12,6 +12,7 @@
   "dsp": "mood.so",
   "capabilities": {
     "chainable": true,
+    "requires_continuous_processing": true,
     "component_type": "audio_fx",
     "chain_params": [
       { "key": "mood", "name": "Mood", "type": "enum", "options": ["Dark", "Sad", "Blue", "Off", "Warm", "Happy", "Dream"], "default": "Off" },

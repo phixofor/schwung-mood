@@ -24,8 +24,8 @@ static void *work(void *v) {
     cpu_set_t cpus; CPU_ZERO(&cpus); for (int i = 0; i < 3; i++) CPU_SET(i, &cpus);     /* core 3 is for Move's audio */
     sched_setaffinity(0, sizeof cpus, &cpus);
     while (sem_wait(&f->go), !f->quit) {
-        unsigned d = f->done; if (f->written - d > RING / 2) { memset(f->out, 0, sizeof f->out); d = f->written - 128; }      /* far behind: go on from now */
-        for (; f->written - d >= 128; d += 128, f->done = d) {
+        for (unsigned d = f->done; !f->quit && f->written - d >= 128; d += 128, f->done = d) {
+            if (f->written - d > RING / 2) { memset(f->out, 0, sizeof f->out); d = f->written - 128; }      /* far behind: go on from now */
             mood_set(&f->m, f->key ? f->key - 1 : f->m.found, SCALES[f->mood], f->m.bend);
             float (*x)[2] = f->out + d % RING; memcpy(x, f->in + d % RING, 128 * sizeof *x); mood_run(&f->m, x, 128);
             f->found = f->m.found; f->minor = f->m.minor; f->sure = f->m.steps > 0; }

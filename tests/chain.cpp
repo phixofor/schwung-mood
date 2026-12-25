@@ -1,5 +1,5 @@
 /* The built module in Schwung's own signal chain: Line In, then Mood. The knob is turned while it plays.
- * build/chain FOLDER, where FOLDER has modules/ as on Move. */
+ * build/chain FOLDER MICROSECONDS, where FOLDER has modules/ as on Move, and the other is the wait between blocks. */
 #define _Static_assert static_assert
 #include <dlfcn.h>
 #include <math.h>
@@ -25,6 +25,7 @@ int main(int, char **v) {
     P->set_param(c, "synth:module", "linein"); P->set_param(c, "fx1:module", "mood"); for (int i = 0; i < 2000 && strcmp(ask("fx1:mood"), "Off"); i++) { P->render_block(c, o, 128); usleep(3000); }
     ok(!strcmp(ask("fx1_module"), "mood") && !strcmp(ask("fx1:mood"), "Off"), "the chain loads Mood, and it is Off", b);
     ok(strstr(ask("fx1:ui_hierarchy"), "\"heard\""), "the chain finds its knobs", b); ok(strstr(ask("fx1:chain_params"), "Dream"), "  and what they can be", b);
+    auto awake = (int (*)(void *))dlsym(so, "chain_fx_requires_continuous"); ok(awake && awake(c), "it is kept awake in silence, or it would never notice a new song");
     double d = play(3); snprintf(b, sizeof b, "%.0f dB", d); ok(d < -20, "Off: minor stays minor", b);
     P->set_param(c, "fx1:key", "C"); P->set_param(c, "fx1:mood", "Happy"); d = play(3); snprintf(b, sizeof b, "%.0f dB", d); ok(d > 20, "Happy: minor turns major while it plays", b);
     P->set_param(c, "fx1:mood", "3"); d = play(3); snprintf(b, sizeof b, "%.0f dB", d); ok(d < -20, "Off again, by number: back to minor", b);

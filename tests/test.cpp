@@ -1,5 +1,6 @@
 /* The real module, fed with tones where every note is known. Waits for the thread after each block, so nothing depends on how fast the computer is. */
 #include "../src/mood.cpp"
+#include <time.h>
 #include <unistd.h>
 #include <vector>
 typedef std::vector<int16_t> Sound;
@@ -60,8 +61,9 @@ int main() {
 
     { void *f = open_("Happy", "C"); Sound s(44100 * 2 * 3); for (size_t i = 0; i < s.size(); i++) s[i] = (i / 2 / 100) % 2 ? 32767 : -32768; Sound o = play(f, s); long same = 0, n = 0; for (size_t i = (N + LATE) * 2 + 40000; i < o.size(); i += 2) if ((i / 2 - N - LATE) % 100 > 30 && (i / 2 - N - LATE) % 100 < 70) n++, same += (o[i] > 0) == (s[i - (N + LATE) * 2] > 0); ok(same > n * .97, "as loud as it gets: no wrapping around", same, n); A->destroy_instance(f); }
 
-    { void *f = open_("Happy", "C"); Sound s = song(0, 3, 0, 8); for (size_t i = 0; i + 256 <= s.size(); i += 256) A->process_block(f, &s[i], 128); while (((Fx *)f)->done != ((Fx *)f)->written) usleep(1000); const int before = atoi(ask(f, "dropped")); play(f, Sound(44100)); const int now = atoi(ask(f, "dropped"));
-      Sound o = play(f, song(0, 3, 0, 2)); ok(before > 0 && atoi(ask(f, "dropped")) == now && loud(o, hz(64)) > loud(o, hz(63)) + 20, "the thread fell far behind: it catches up, and plays on", before, now); A->destroy_instance(f); }
+    { void *f = open_("Happy", "C"); Sound s = song(0, 3, 0, 8), s2 = s; for (size_t i = 0; i + 256 <= s.size(); i += 256) A->process_block(f, &s[i], 128); while (((Fx *)f)->done != ((Fx *)f)->written) usleep(1000); const int steps = ((Fx *)f)->m.steps; ok(steps < 700, "the thread fell far behind: it skips ahead, and does not work through all 1378 steps", steps); const int before = atoi(ask(f, "dropped")); play(f, Sound(44100)); const int now = atoi(ask(f, "dropped"));
+      Sound o = play(f, song(0, 3, 0, 2)); ok(before > 0 && atoi(ask(f, "dropped")) == now && loud(o, hz(64)) > loud(o, hz(63)) + 20, "  and then it plays on", before, now);
+      for (size_t i = 0; i + 256 <= s2.size(); i += 256) A->process_block(f, &s2[i], 128); timespec a, b; clock_gettime(CLOCK_MONOTONIC, &a); A->destroy_instance(f); clock_gettime(CLOCK_MONOTONIC, &b); const float t = b.tv_sec - a.tv_sec + (b.tv_nsec - a.tv_nsec) * 1e-9f; ok(t < .3f, "  and can be removed at once while behind", t); }
 
     /* sounds that are hard on the arithmetic, straight into the core: silence, almost silence, one click, a flat line, noise, and a fade to nothing */
     { static Mood m; mood_init(&m, 44100); mood_set(&m, 0, 2, 0); static float x[H][2]; int wild = 0, broken = 0; unsigned r = 1; auto rnd = [&]() { r = r * 1103515245 + 12345; return (r >> 16 & 32767) / 16384.f - 1; };
